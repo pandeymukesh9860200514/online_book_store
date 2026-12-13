@@ -1,0 +1,88 @@
+{% extends "core/base.html" %}
+
+{% block main_content %}
+
+<!-- Search bar (repeated here so users can refine without going back) -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-6">
+    <form action="{% url 'search' %}" method="get" class="flex flex-col sm:flex-row items-stretch gap-2 sm:gap-0 max-w-xl">
+        <div class="relative flex-1">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search by title, author, or ISBN"
+                class="w-full pl-12 pr-4 py-3.5 sm:py-4 bg-white border border-ink/15 rounded-sm sm:rounded-l-sm sm:rounded-r-none text-ink placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-moss/40 focus:border-moss transition-shadow"
+            >
+        </div>
+        <button type="submit" class="px-6 py-3.5 sm:py-0 bg-ink text-paper font-medium rounded-sm sm:rounded-l-none sm:rounded-r-sm hover:bg-moss transition-colors">
+            Search
+        </button>
+    </form>
+</section>
+
+<!-- Results -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-20">
+    <div class="border-b border-ink/10 pb-3 mb-6 sm:mb-8">
+        {% if query %}
+        <h1 class="font-serif text-xl sm:text-2xl font-semibold text-ink">
+            Results for “{{ query }}”
+        </h1>
+        <p class="text-sm text-stone mt-1">{{ books|length }} book{{ books|length|pluralize }} found</p>
+        {% else %}
+        <h1 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Search the shelf</h1>
+        <p class="text-sm text-stone mt-1">Enter a title or author above to get started.</p>
+        {% endif %}
+    </div>
+
+    {% if books %}
+    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-x-5 sm:gap-x-6 gap-y-8 sm:gap-y-10">
+        {% for book in books %}
+        <article class="group border-l-2 border-ink/10 pl-4 hover:border-brass transition-colors">
+            <a href="{% url "book_details" book.pk %}" class="block">
+                <div class="aspect-[2/3] bg-ink/5 overflow-hidden mb-3 shadow-sm group-hover:shadow-md transition-shadow">
+                    {% if book.image %}
+                    <img src="{{ book.image.url }}" alt="{{ book.title }}"
+                        class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-stone/40 font-serif text-sm">
+                        No cover
+                    </div>
+                    {% endif %}
+                </div>
+
+                <h3 class="font-serif text-base font-semibold text-ink leading-snug">{{ book.title }}</h3>
+                <p class="text-sm text-stone mt-0.5">{{ book.author }}</p>
+
+                {% if book.category.all %}
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                    {% for cat in book.category.all %}
+                    <span class="text-xs text-moss bg-moss/10 px-2 py-0.5 rounded-sm">{{ cat.name }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="flex items-center justify-between mt-3">
+                    <span class="font-serif text-lg text-brass font-semibold">${{ book.price }}</span>
+                    {% if book.stock > 0 %}
+                    <span class="text-xs text-stone">{{ book.stock }} in stock</span>
+                    {% else %}
+                    <span class="text-xs text-red-700/70">Out of stock</span>
+                    {% endif %}
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+    {% elif query %}
+    <div class="text-center py-16 sm:py-20">
+        <p class="font-serif text-lg sm:text-xl text-stone">No books match “{{ query }}”.</p>
+        <p class="text-sm text-stone/70 mt-2">Try a different title or author.</p>
+        <a href="{% url 'home' %}" class="inline-block mt-6 text-sm text-moss hover:text-ink transition-colors">← Back to all books</a>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock main_content %}

@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+
+{% block main_content %}
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+    <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">All Orders</h1>
+    <p class="text-stone text-sm mt-1">{{ orders|length }} order{{ orders|length|pluralize }} total</p>
+
+    <div class="overflow-x-auto mt-6 border border-ink/10 rounded-sm">
+        <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper">
+                <tr>
+                    <th class="px-4 py-3 font-medium">Order #</th>
+                    <th class="px-4 py-3 font-medium">Customer</th>
+                    <th class="px-4 py-3 font-medium">Date</th>
+                    <th class="px-4 py-3 font-medium">Total</th>
+                    <th class="px-4 py-3 font-medium">Status</th>
+                    <th class="px-4 py-3 font-medium">Payment</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-ink/10 bg-white">
+                {% for order in orders %}
+                <tr class="hover:bg-paper transition-colors">
+                    <td class="px-4 py-3 text-ink font-medium">#{{ order.id }}</td>
+                    <td class="px-4 py-3 text-stone">{{ order.user.username }}</td>
+                    <td class="px-4 py-3 text-stone">{{ order.order_date|date:"M d, Y H:i" }}</td>
+                    <td class="px-4 py-3 text-brass font-semibold">${{ order.total_amount }}</td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-1 rounded-full text-xs
+                            {% if order.status == 'confirmed' %}bg-moss/10 text-moss
+                            {% elif order.status == 'pending' %}bg-brass/10 text-brass
+                            {% elif order.status == 'cancelled' %}bg-red-50 text-red-700
+                            {% else %}bg-ink/5 text-ink{% endif %}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-stone">
+                        {% if order.paymentmodel %}
+                        <span class="text-moss">✓ {{ order.paymentmodel.pidx|slice:":12" }}…</span>
+                        {% else %}
+                        <span class="text-stone/50">— not paid —</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="px-4 py-8 text-center text-stone">No orders yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock main_content %}

@@ -1,0 +1,82 @@
+{% extends "core/base.html" %}
+
+{% block main_content %}
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+    <a href="{% url 'home' %}" class="inline-flex items-center gap-1 text-sm text-stone hover:text-moss transition-colors mb-8">
+        ← Back to shelf
+    </a>
+
+    <div class="grid grid-cols-1 md:grid-cols-[minmax(0,320px)_1fr] gap-8 md:gap-12">
+
+        <!-- Cover -->
+        <div class="aspect-[2/3] bg-ink/5 overflow-hidden shadow-sm max-w-xs mx-auto md:mx-0 w-full">
+            {% if books.image %}
+            <img src="{{ books.image.url }}" alt="{{ books.title }}" class="w-full h-full object-cover">
+            {% else %}
+            <div class="w-full h-full flex items-center justify-center text-stone/40 font-serif text-sm">
+                No cover
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Details -->
+        <div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+                {{ books.title }}
+            </h1>
+            <p class="text-stone text-lg mt-1.5">by {{ books.author }}</p>
+
+            {% if books.category.all %}
+            <div class="flex flex-wrap gap-1.5 mt-4">
+                {% for cat in books.category.all %}
+                <span class="text-xs text-moss bg-moss/10 px-2.5 py-1 rounded-sm">{{ cat.name }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="flex items-baseline gap-4 mt-6">
+                <span class="font-serif text-3xl text-brass font-semibold">${{ books.price }}</span>
+                {% if books.stock > 0 %}
+                <span class="text-sm text-moss">{{ books.stock }} in stock</span>
+                {% else %}
+                <span class="text-sm text-red-700/70">Out of stock</span>
+                {% endif %}
+            </div>
+
+            <!-- Buy / Cart actions -->
+            <div class="flex flex-col sm:flex-row gap-3 mt-8">
+                {% if books.stock > 0 %}
+            
+                <form action="" method="post" class="sm:w-auto">
+                    {% csrf_token %}
+                    <button type="submit"
+                        class="w-full sm:w-auto px-8 py-3.5 bg-ink text-paper font-medium rounded-sm hover:bg-moss transition-colors">
+                        Buy Now
+                    </button>
+                </form>
+            
+                <a href="{% url 'add_to_card_view' books.id %}"
+                   class="inline-block w-full sm:w-auto px-8 py-3.5 text-center border border-ink/20 text-ink font-medium rounded-sm hover:border-moss hover:text-moss transition-colors">
+                    Add to Cart
+                </a>
+            
+                {% else %}
+                <span class="inline-block px-8 py-3.5 bg-ink/10 text-stone/60 font-medium rounded-sm cursor-not-allowed">
+                    Out of Stock
+                </span>
+                {% endif %}
+            </div>
+
+            <!-- Description -->
+            <div class="mt-10 pt-8 border-t border-ink/10">
+                <h2 class="font-serif text-lg font-semibold text-ink mb-2">About this book</h2>
+                <p class="text-stone leading-relaxed">{{ books.description }}</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock main_content %}

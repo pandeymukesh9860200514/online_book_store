@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+
+{% block main_content %}
+
+<section class="max-w-2xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
+    <div class="w-16 h-16 mx-auto rounded-full bg-moss/10 flex items-center justify-center">
+        <svg class="w-8 h-8 text-moss" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+    </div>
+
+    <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-6">Order confirmed</h1>
+    <p class="text-stone mt-2">Thank you — your books are on the way.</p>
+
+    <div class="bg-white border border-ink/10 rounded-sm p-6 mt-8 text-left">
+        <div class="flex justify-between text-sm text-stone">
+            <span>Order number</span>
+            <span class="text-ink font-medium">#{{ order.id }}</span>
+        </div>
+        <div class="flex justify-between text-sm text-stone mt-2">
+            <span>Status</span>
+            <span class="text-moss font-medium">{{ order.get_status_display }}</span>
+        </div>
+        <div class="flex justify-between text-sm text-stone mt-2 pt-2 border-t border-ink/10">
+            <span>Total paid</span>
+            <span class="font-serif text-lg text-brass font-semibold">${{ order.total_amount }}</span>
+        </div>
+    </div>
+
+    <a href="{% url 'home' %}"
+       class="inline-block mt-8 px-8 py-3 bg-ink text-paper font-medium rounded-sm hover:bg-moss transition-colors">
+        Continue shopping
+    </a>
+</section>
+
+{% endblock main_content %}

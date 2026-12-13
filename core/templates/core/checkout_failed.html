@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+
+{% block main_content %}
+
+<section class="max-w-md mx-auto px-4 py-20 text-center">
+    <h1 class="font-serif text-3xl font-semibold text-ink">Checkout failed</h1>
+    <p class="text-stone mt-3">
+        Something went wrong while starting your payment. Please try again.
+    </p>
+
+    {% if error %}
+    <p class="text-sm text-red-700 bg-red-50 border border-red-200 rounded-sm px-4 py-3 mt-6 text-left">
+        {{ error }}
+    </p>
+    {% endif %}
+
+    <a href="{% url 'cart_view' %}"
+       class="inline-block mt-6 px-8 py-3 bg-ink text-paper font-medium rounded-sm hover:bg-moss transition-colors">
+        Back to cart
+    </a>
+</section>
+
+{% endblock main_content %}

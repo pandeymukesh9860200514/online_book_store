@@ -1,0 +1,102 @@
+{% extends "core/base.html" %}
+
+{% block main_content %}
+
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+    <h1 class="font-serif text-2xl sm:text-4xl font-semibold text-ink">My Cart</h1>
+    <p class="text-stone text-sm sm:text-base mt-1">
+        {{ cart.items.all|length }} item{{ cart.items.all|length|pluralize }} in your cart
+    </p>
+
+    {% if cart.items.all %}
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 lg:gap-12 mt-8">
+
+        <!-- Items -->
+        <div class="divide-y divide-ink/10 border-y border-ink/10">
+            {% for item in cart.items.all %}
+            <div class="flex gap-4 sm:gap-6 py-5">
+
+                <!-- Cover -->
+                <a href="{% url 'book_details' item.book.id %}"
+                   class="shrink-0 w-20 sm:w-24 aspect-[2/3] bg-ink/5 overflow-hidden">
+                    {% if item.book.image %}
+                    <img src="{{ item.book.image.url }}" alt="{{ item.book.title }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center text-stone/40 font-serif text-xs">No cover</div>
+                    {% endif %}
+                </a>
+
+                <!-- Info -->
+                <div class="flex-1 min-w-0 flex flex-col">
+                    <a href="{% url 'book_details' item.book.id %}"
+                       class="font-serif text-base sm:text-lg font-semibold text-ink leading-snug hover:text-moss transition-colors">
+                        {{ item.book.title }}
+                    </a>
+                    <p class="text-sm text-stone mt-0.5">{{ item.book.author }}</p>
+                    <p class="text-sm text-stone mt-2">${{ item.book.price }} × {{ item.quantity }}</p>
+
+                    <div class="mt-auto pt-3 flex items-center justify-between">
+                        <a href="{% url 'remove_cart' item.id %}"
+                           class="text-sm text-red-700/80 hover:text-red-700 transition-colors">
+                            Remove
+                        </a>
+                        <span class="font-serif text-lg text-brass font-semibold">${{ item.subtotal }}</span>
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Summary -->
+        <aside class="h-fit bg-white border border-ink/10 rounded-sm p-5 sm:p-6 lg:sticky lg:top-6">
+            <h2 class="font-serif text-lg font-semibold text-ink">Order summary</h2>
+
+            <div class="flex justify-between text-sm text-stone mt-4">
+                <span>Subtotal</span>
+                <span>${{ cart.total }}</span>
+            </div>
+            <div class="flex justify-between text-sm text-stone mt-2">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+
+            <div class="flex justify-between items-baseline border-t border-ink/10 mt-4 pt-4">
+                <span class="font-medium text-ink">Total</span>
+                <span class="font-serif text-2xl text-brass font-semibold">${{ cart.total }}</span>
+            </div>
+
+            {% comment %} Sandbox test mode {% endcomment %}
+            <div class="bg-brass/10 border border-brass/30 rounded-sm px-4 py-3 mb-4 text-xs text-stone leading-relaxed">
+                <p class="font-medium text-ink mb-1">Sandbox test mode</p>
+                <p class="font-mono">Khalti ID:9800000005</p>
+                <p>MPIN: <span class="font-mono">1111</span> &nbsp;•&nbsp; OTP: <span class="font-mono">987654</span></p>
+            </div>
+            <a href="{% url "checkout" %}"
+               class="block text-center w-full mt-5 py-3 bg-ink text-paper font-medium rounded-sm hover:bg-moss transition-colors">
+                Proceed to Checkout
+            </a>
+            <a href="{% url 'home' %}"
+               class="block text-center text-sm text-moss hover:text-ink transition-colors mt-3">
+                Continue shopping
+            </a>
+        </aside>
+
+    </div>
+
+    {% else %}
+    <!-- Empty cart -->
+    <div class="text-center py-16 sm:py-24">
+        <p class="font-serif text-xl sm:text-2xl text-stone">Your cart is empty.</p>
+        <p class="text-sm text-stone/70 mt-2">Find something to read and it will show up here.</p>
+        <a href="{% url 'home' %}"
+           class="inline-block mt-6 px-8 py-3 bg-ink text-paper font-medium rounded-sm hover:bg-moss transition-colors">
+            Browse books
+        </a>
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock main_content %}
