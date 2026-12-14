@@ -29,7 +29,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://online-book-store-bye2.onrender.com',
+    'https://online-book-store-k3hu.onrender.com',
 ]
 
 # ------------------------------------------------------------------
