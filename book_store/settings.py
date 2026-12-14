@@ -19,10 +19,17 @@ SECRET_KEY = 'django-insecure-lg(o&2o!#v((75mwdvrptw#&^v^-k@_sfelpk(icr0u61#m#00
 # Keep True while developing locally. Only set False when you are
 # actually ready to deploy, and only once STATIC_ROOT + collectstatic
 # + WhiteNoise are all confirmed working (see notes below).
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = [
+    'online-book-store-bye2.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
+CSRF_TRUSTED_ORIGINS = [
+    'https://online-book-store-bye2.onrender.com',
+]
 
 # ------------------------------------------------------------------
 # Application definition
