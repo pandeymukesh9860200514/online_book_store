@@ -23,7 +23,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY')
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = [
-    'online-book-store-bye2.onrender.com',
+    'online-book-store-k3hu.onrender.com',
     'localhost',
     '127.0.0.1',
 ]
