@@ -14,12 +14,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ------------------------------------------------------------------
 # Core / security
 # ------------------------------------------------------------------
-SECRET_KEY = 'django-insecure-lg(o&2o!#v((75mwdvrptw#&^v^-k@_sfelpk(icr0u61#m#00'
+
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # Keep True while developing locally. Only set False when you are
 # actually ready to deploy, and only once STATIC_ROOT + collectstatic
 # + WhiteNoise are all confirmed working (see notes below).
-DEBUG = False
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = [
     'online-book-store-bye2.onrender.com',
