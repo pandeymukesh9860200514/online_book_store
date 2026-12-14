@@ -23,13 +23,13 @@ SECRET_KEY = os.environ.get('SECRET_KEY')
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = [
-    'online-book-store-k3hu.onrender.com',
+    'online-book-store-e8py.onrender.com',
     'localhost',
     '127.0.0.1',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://online-book-store-k3hu.onrender.com',
+    'https://online-book-store-e8py.onrender.com',
 ]
 
 # ------------------------------------------------------------------
@@ -161,3 +161,23 @@ LOGIN_URL = 'login'
 # never commit real keys directly in settings.py.
 KHALTI_SECRET_KEY = os.environ.get('KHALTI_SECRET_KEY')
 KHALTI_BASE_URL = os.environ.get('KHALTI_BASE_URL')
+
+
+
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'django.security.DisallowedHost': {
+            'handlers': ['console'],
+            'level': 'WARNING',
+            'propagate': False,
+        },
+    },
+}
