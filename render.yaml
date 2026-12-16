@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: book_store
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "python -m gunicorn book_store.wsgi:application -k uvicorn.workers.UvicornWorker"
